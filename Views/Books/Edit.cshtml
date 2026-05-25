@@ -10,7 +10,7 @@
         <a class="create-link" asp-action="Index">Quay lại</a>
     </div>
 
-    <form asp-action="Edit" method="post" class="book-form">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data" class="book-form">
         <input type="hidden" asp-for="Id" />
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         @await Html.PartialAsync("_BookFormFields", Model)

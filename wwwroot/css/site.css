@@ -394,6 +394,22 @@ a:hover {
   margin-top: 18px;
 }
 
+.current-cover {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.current-cover img {
+  width: 52px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+
 @media (max-width: 760px) {
   .page-layout,
   .product-detail {

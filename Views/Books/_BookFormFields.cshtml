@@ -1,7 +1,7 @@
 @model Book
 
 @{
-    var imageFiles = ViewBag.ImageFiles as IEnumerable<string> ?? Enumerable.Empty<string>();
+    var requireImage = ViewBag.RequireImage is true;
 }
 
 <div class="row g-3">
@@ -28,16 +28,20 @@
         <span asp-validation-for="CategoryId" class="text-danger"></span>
     </div>
     <div class="col-md-6">
-        <label asp-for="Image" class="form-label"></label>
-        <input asp-for="Image" class="form-control" list="imageFileList" placeholder="ten-file.svg" />
-        <datalist id="imageFileList">
-            @foreach (var imageFile in imageFiles)
-            {
-                <option value="@imageFile"></option>
-            }
-        </datalist>
-        <span asp-validation-for="Image" class="text-danger"></span>
-        <div class="form-text">Ảnh đặt trong thư mục wwwroot/Content/ImageBooks.</div>
+        <label class="form-label" for="imageFile">Hình ảnh</label>
+        @if (!string.IsNullOrWhiteSpace(Model.Image))
+        {
+            <input type="hidden" asp-for="Image" />
+            <div class="current-cover">
+                <img src="~/Content/ImageBooks/@Model.Image" asp-append-version="true" alt="Ảnh bìa hiện tại" />
+                <span>Ảnh hiện tại: @Model.Image</span>
+            </div>
+        }
+        <input id="imageFile" name="imageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.svg,image/*" required="@(requireImage ? "required" : null)" />
+        <span class="text-danger field-validation-valid" data-valmsg-for="imageFile" data-valmsg-replace="true">
+            @(ViewData.ModelState["imageFile"]?.Errors.FirstOrDefault()?.ErrorMessage)
+        </span>
+        <div class="form-text">Chọn ảnh từ máy. Ảnh sẽ được lưu vào wwwroot/Content/ImageBooks.</div>
     </div>
     <div class="col-12">
         <label asp-for="Description" class="form-label"></label>
