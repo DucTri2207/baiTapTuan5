@@ -1,0 +1,59 @@
+@model BookListViewModel
+
+@{
+    ViewData["Title"] = "Danh sách sách";
+}
+
+<div class="page-layout">
+    <aside class="category-sidebar">
+        <h1>Chủ đề</h1>
+        <ul>
+            @foreach (var category in Model.Categories)
+            {
+                var activeClass = Model.SelectedCategoryId == category.CategoryId ? "active" : string.Empty;
+                <li>
+                    <a class="@activeClass" asp-action="Index" asp-route-categoryId="@category.CategoryId">
+                        @category.CategoryName (@category.BookCount)
+                    </a>
+                </li>
+            }
+        </ul>
+    </aside>
+
+    <section class="books-section">
+        <div class="section-toolbar">
+            <h2>Danh sách sách</h2>
+            <a class="create-link" asp-action="Create">Thêm mới</a>
+        </div>
+
+        @if (!Model.Books.Any())
+        {
+            <div class="empty-state">Chưa có sách trong chủ đề này.</div>
+        }
+        else
+        {
+            <div class="book-grid">
+                @foreach (var book in Model.Books)
+                {
+                    <article class="book-card">
+                        <div class="book-card-header">
+                            <h3>@book.Title</h3>
+                            <a asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+                        </div>
+                        <div class="book-card-body">
+                            <p><strong>Tác giả:</strong> @book.Author</p>
+                            <p><strong>Thể loại:</strong> @book.Category?.CategoryName</p>
+                            <img src="~/Content/ImageBooks/@book.Image" asp-append-version="true" alt="Bìa sách @book.Title" />
+                        </div>
+                        <div class="book-card-footer">
+                            <a class="btn btn-light btn-sm" asp-action="Details" asp-route-id="@book.Id">Chi tiết</a>
+                            <form asp-action="Delete" asp-route-id="@book.Id" method="post" onsubmit="return confirm('Bạn chắc chắn muốn xóa sách này?');">
+                                <button type="submit" class="btn btn-success btn-sm">Xóa</button>
+                            </form>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>

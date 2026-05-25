@@ -1,0 +1,79 @@
+@model Book
+
+@{
+    ViewData["Title"] = Model.Title;
+    var oldPrice = Model.Price * 1.3m;
+    var vietnamCulture = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<section class="product-detail">
+    <div class="product-gallery">
+        <img src="~/Content/ImageBooks/@Model.Image" asp-append-version="true" alt="Bìa sách @Model.Title" />
+    </div>
+
+    <div class="product-info">
+        <h1>@Model.Title</h1>
+
+        <div class="product-meta">
+            <div>
+                <span>Nhà cung cấp</span>
+                <strong>NXB Trẻ</strong>
+            </div>
+            <div>
+                <span>Tác giả</span>
+                <strong>@Model.Author</strong>
+            </div>
+            <div>
+                <span>Nhà xuất bản</span>
+                <strong>NXB Trẻ</strong>
+            </div>
+            <div>
+                <span>Thể loại</span>
+                <strong>@Model.Category?.CategoryName</strong>
+            </div>
+        </div>
+
+        <div class="rating-row" aria-label="Đánh giá 5 sao">
+            <span class="stars">★★★★★</span>
+            <span>(79 đánh giá)</span>
+        </div>
+
+        <div class="price-row">
+            <span class="sale-price">@Model.Price.ToString("N0", vietnamCulture) đ</span>
+            <span class="list-price">@oldPrice.ToString("N0", vietnamCulture) đ</span>
+            <span class="discount-badge">-23%</span>
+        </div>
+
+        <div class="shipping-table">
+            <div>
+                <span>Thời gian giao hàng</span>
+                <strong>Giao hàng đến <a href="#">Thay đổi</a></strong>
+            </div>
+            <div>
+                <span>Chính sách đổi trả</span>
+                <strong>Đổi trả sản phẩm trong 30 ngày <a href="#">Xem thêm</a></strong>
+            </div>
+        </div>
+
+        <p class="description">@Model.Description</p>
+
+        <div class="quantity-row">
+            <span>Số lượng:</span>
+            <div class="quantity-control" data-quantity-control>
+                <button type="button" data-quantity-minus aria-label="Giảm số lượng">-</button>
+                <input type="number" value="1" min="1" aria-label="Số lượng" />
+                <button type="button" data-quantity-plus aria-label="Tăng số lượng">+</button>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <button type="button" class="cart-button">Thêm vào giỏ hàng</button>
+            <button type="button" class="buy-button">Mua ngay</button>
+        </div>
+
+        <div class="detail-links">
+            <a asp-action="Edit" asp-route-id="@Model.Id">Sửa</a>
+            <a asp-action="Index">Quay lại danh sách</a>
+        </div>
+    </div>
+</section>

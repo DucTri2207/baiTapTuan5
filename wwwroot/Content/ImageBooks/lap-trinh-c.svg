@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="620" viewBox="0 0 420 620" role="img" aria-label="Lap trinh C">
+  <rect width="420" height="620" fill="#0f71b9"/>
+  <rect x="34" y="42" width="352" height="536" fill="#168ad6" stroke="#075991" stroke-width="5"/>
+  <path d="M34 42h352v120H34z" fill="#f4c844"/>
+  <rect x="70" y="205" width="280" height="190" rx="18" fill="#134a76" opacity="0.85"/>
+  <text x="210" y="124" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="58" fill="#0c3a5d">C</text>
+  <text x="210" y="290" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="42" fill="#fff">LAP TRINH</text>
+  <text x="210" y="344" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="64" fill="#f4c844">CO BAN</text>
+  <text x="210" y="476" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#fff">TS. LE MINH VY</text>
+  <circle cx="116" cy="458" r="10" fill="#f4c844"/>
+  <circle cx="304" cy="458" r="10" fill="#f4c844"/>
+</svg>

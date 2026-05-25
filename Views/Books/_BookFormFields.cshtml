@@ -1,0 +1,47 @@
+@model Book
+
+@{
+    var imageFiles = ViewBag.ImageFiles as IEnumerable<string> ?? Enumerable.Empty<string>();
+}
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Author" class="form-label"></label>
+        <input asp-for="Author" class="form-control" />
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+            <option value="">-- Chọn chủ đề --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Image" class="form-label"></label>
+        <input asp-for="Image" class="form-control" list="imageFileList" placeholder="ten-file.svg" />
+        <datalist id="imageFileList">
+            @foreach (var imageFile in imageFiles)
+            {
+                <option value="@imageFile"></option>
+            }
+        </datalist>
+        <span asp-validation-for="Image" class="text-danger"></span>
+        <div class="form-text">Ảnh đặt trong thư mục wwwroot/Content/ImageBooks.</div>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+</div>

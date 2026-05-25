@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="620" viewBox="0 0 420 620" role="img" aria-label="Cuoc song rat giong cuoc doi">
+  <rect width="420" height="620" fill="#f6efe7"/>
+  <rect x="24" y="24" width="372" height="572" fill="#fbf7f1" stroke="#e6ded2" stroke-width="4"/>
+  <path d="M0 430c86-74 181-101 286-80 63 12 105 45 134 96v174H0z" fill="#e3a13a" opacity="0.88"/>
+  <path d="M39 512c102-96 218-126 381-80v188H39z" fill="#efb04f" opacity="0.82"/>
+  <text transform="translate(108 140) rotate(-7)" font-family="Arial Black, Arial, sans-serif" font-size="54" fill="#0754a0">
+    <tspan x="0" dy="0">CUOC</tspan>
+    <tspan x="0" dy="58">SONG</tspan>
+    <tspan x="0" dy="58">RAT GIONG</tspan>
+    <tspan x="0" dy="58">CUOC DOI</tspan>
+  </text>
+  <text x="210" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#6f5d4a">HOANG HAI NGUYEN</text>
+  <path d="M106 480c18-32 38-32 56 0 18-32 38-32 56 0" fill="none" stroke="#d66e2f" stroke-width="13" stroke-linecap="round"/>
+</svg>
